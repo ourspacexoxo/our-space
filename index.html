@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Space 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: #E8E4DF;
+    --accent: #B0927A;
+    --accent-light: #EDE0D4;
+    --lilac: #C4B0CC;
+    --lilac-light: #F0EAF5;
+    --text: #2C2825;
+    --text-muted: #9A8F87;
+    --shadow: rgba(44, 40, 37, 0.07);
+    --danger: #E08080;
+    --danger-light: #FDEAEA;
+    --success: #85B09A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 15%, rgba(196,176,204,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 85%, rgba(176,146,122,0.12) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 20px 100px;
+  }
+
+  /* ─── HERO ─────────────────────────────────── */
+  .hero {
+    text-align: center;
+    padding: 70px 0 50px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--lilac);
+    background: var(--lilac-light);
+    border: 1px solid var(--lilac);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 30px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .distance-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    box-shadow: 0 4px 20px var(--shadow);
+    animation: fadeUp 0.8s 0.3s ease both;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .distance-pill:hover { border-color: var(--lilac); }
+
+  .distance-dot {
+    width: 8px; height: 8px;
+    background: var(--lilac);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  /* ─── SECTION CARDS ───────────────────────── */
+  .section-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .section-card:nth-child(2) { animation-delay: 0.1s; }
+  .section-card:nth-child(3) { animation-delay: 0.2s; }
+  .section-card:nth-child(4) { animation-delay: 0.3s; }
+  .section-card:nth-child(5) { animation-delay: 0.4s; }
+
+  .section-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 36px var(--shadow);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .section-icon { font-size: 1.4rem; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    flex: 1;
+  }
+
+  /* ─── INPUTS ─────────────────────────────── */
+  .input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  input[type="text"], input[type="number"] {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(176,146,122,0.12);
+  }
+
+  input::placeholder { color: var(--text-muted); }
+
+  /* ─── BUTTONS ────────────────────────────── */
+  .btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-add {
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1.5px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .btn-add:hover {
+    background: var(--accent);
+    color: white;
+    transform: scale(1.04);
+  }
+
+  .btn-spin {
+    width: 100%;
+    background: var(--text);
+    color: white;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    margin-top: 12px;
+  }
+
+  .btn-spin:hover {
+    background: var(--accent);
+    transform: scale(1.02);
+  }
+
+  .btn-spin:disabled {
+    background: var(--border);
+    color: var(--text-muted);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* ─── RESET BUTTON ───────────────────────── */
+  .reset-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 24px var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+
+  .reset-info { flex: 1; }
+
+  .reset-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .reset-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+
+  .btn-reset {
+    background: var(--danger-light);
+    color: var(--danger);
+    border: 1.5px solid rgba(224,128,128,0.3);
+    border-radius: 12px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+
+  .btn-reset:hover {
+    background: var(--danger);
+    color: white;
+    transform: scale(1.04);
+  }
+
+  /* ─── RESULT CARD ────────────────────────── */
+  .result-box {
+    background: var(--lilac-light);
+    border: 1.5px dashed var(--lilac);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+  }
+
+  .result-box.spinning { background: #ede8f5; }
+
+  .result-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text);
+    transition: opacity 0.15s ease;
+  }
+
+  .result-box p.flash { opacity: 0.3; }
+
+  /* ─── SAVINGS ────────────────────────────── */
+  .savings-display {
+    text-align: center;
+    padding: 20px 0 8px;
+  }
+
+  .savings-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .savings-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text);
+    transition: all 0.4s ease;
+  }
+
+  .savings-amount span {
+    font-size: 1.5rem;
+    vertical-align: top;
+    margin-top: 10px;
+    display: inline-block;
+    color: var(--accent);
+  }
+
+  /* ─── LIST TAGS ──────────────────────────── */
+  .item-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .item-list:empty { margin-bottom: 0; }
+
+  .list-tag {
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    padding: 5px 14px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: tagIn 0.25s ease both;
+    transition: background 0.2s;
+  }
+
+  .list-tag.highlighted {
+    background: var(--accent);
+    color: white;
+  }
+
+  .list-tag button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 0.6;
+    transition: opacity 0.15s;
+  }
+
+  .list-tag button:hover { opacity: 1; }
+
+  /* ─── TOAST ──────────────────────────────── */
+  #toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ─── MODAL (Reset Confirm) ──────────────── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,40,37,0.35);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    padding: 20px;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 28px;
+    max-width: 360px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(44,40,37,0.2);
+    transform: scale(0.95);
+    transition: transform 0.25s ease;
+    text-align: center;
+  }
+
+  .modal-overlay.open .modal { transform: scale(1); }
+
+  .modal-icon { font-size: 2.5rem; margin-bottom: 16px; }
+
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .modal p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .btn-cancel {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+
+  .btn-cancel:hover { background: var(--border); color: var(--text); }
+
+  .btn-confirm-reset {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: var(--danger);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-confirm-reset:hover { background: #c86060; transform: scale(1.03); }
+
+  /* ─── DECORATIVE ─────────────────────────── */
+  .deco {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.08;
+    z-index: 0;
+  }
+  .deco-1 { top: 10%; left: 5%; font-size: 2rem; }
+  .deco-2 { top: 30%; right: 4%; font-size: 1rem; }
+  .deco-3 { bottom: 20%; left: 8%; font-size: 1.5rem; }
+  .deco-4 { bottom: 40%; right: 6%; font-size: 2.5rem; }
+
+  /* ─── ANIMATIONS ─────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  @keyframes pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes tagIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .pop { animation: pop 0.35s ease; }
+</style>
+</head>
+<body>
+
+<!-- Decorative background glyphs -->
+<div class="deco deco-1">𖹭</div>
+<div class="deco deco-2">⏾</div>
+<div class="deco deco-3">𖹭</div>
+<div class="deco deco-4">⏾</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<!-- Reset confirmation modal -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal">
+    <div class="modal-icon">🗑️</div>
+    <h3>Clear Everything?</h3>
+    <p>This will delete all your movies, questions, and savings. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm-reset" onclick="confirmReset()">Yes, reset</button>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="hero-tag">✦ a little corner for us ✦</div>
+    <h1>Our Space &lt;3</h1>
+    <div class="distance-pill" onclick="editDistance()" title="Click to edit distance">
+      <div class="distance-dot"></div>
+      <span id="distanceText">7,600 miles apart ᯓ ✈︎</span>
+    </div>
+  </div>
+
+  <!-- ── MOVIE NIGHT ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⏯</span>
+      <h2 class="section-title">Movie Night</h2>
+      <span id="movieCount" style="font-size:0.78rem;color:var(--text-muted);"></span>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="movieInput" placeholder="Add a movie…" maxlength="80">
+      <button class="btn btn-add" onclick="addMovie()">Add</button>
+    </div>
+
+    <!-- Movies render here as pills -->
+    <div class="item-list" id="movieList"></div>
+
+    <div class="result-box" id="movieResultBox">
+      <p id="movieResult"></p>
+    </div>
+
+    <button class="btn btn-spin" id="movieSpinBtn" onclick="spinMovie()">✦ Shuffle</button>
+  </div>
+
+  <!-- ── ASK ME (Questions) ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">☺</span>
+      <h2 class="section-title">Ask Me</h2>
+      <span id="questionCount" style="font-size:0.78rem;color:var(--text-muted);"></span>
+    </div>
+
+    <div class="input-row">
+      <input type="text" id="questionInput" placeholder="Add a question…" maxlength="120">
+      <button class="btn btn-add" onclick="addQuestion()">Add</button>
+    </div>
+
+    <div class="item-list" id="questionList"></div>
+
+    <div class="result-box" id="questionResultBox">
+      <p id="questionResult"></p>
+    </div>
+
+    <button class="btn btn-spin" id="questionSpinBtn" onclick="spinQuestion()">✦ Shuffle</button>
+  </div>
+
+  <!-- ── CHA-CHING (Savings) ── -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⛀⛁</span>
+      <h2 class="section-title">Cha-Ching!</h2>
+    </div>
+
+    <div class="input-row">
+      <input type="number" id="moneyInput" placeholder="Add amount (₹)…" min="1" step="any">
+      <button class="btn btn-add" onclick="addMoney()">Add</button>
+    </div>
+
+    <div class="savings-display">
+      <div class="savings-label">Together we've saved</div>
+      <div class="savings-amount" id="totalDisplay"><span>₹</span>0</div>
+    </div>
+  </div>
+
+  <!-- ── RESET ALL DATA ── -->
+  <div class="reset-card">
+    <div class="reset-info">
+      <div class="reset-title">Reset Everything</div>
+      <div class="reset-sub">Clear all movies, questions &amp; savings</div>
+    </div>
+    <button class="btn-reset" onclick="openModal()">🗑 Reset</button>
+  </div>
+
+</div>
+
+<script>
+  /* ═══════════════════════════════════════════
+     LOCALSTORAGE KEYS
+     All data is stored under these keys.
+  ═══════════════════════════════════════════ */
+  const KEYS = {
+    movies:    'ourspace_movies',
+    questions: 'ourspace_questions',
+    savings:   'ourspace_savings',
+    distance:  'ourspace_distance',
+  };
+
+  /* ═══════════════════════════════════════════
+     STATE — loaded from localStorage on start
+  ═══════════════════════════════════════════ */
+  let movies    = loadArray(KEYS.movies);
+  let questions = loadArray(KEYS.questions);
+  let savings   = loadNumber(KEYS.savings);
+  let distance  = localStorage.getItem(KEYS.distance) || '7,600 miles apart ᯓ ✈︎';
+
+  /* ─── LocalStorage helpers ─── */
+
+  /** Safely load a JSON array; returns [] if missing or broken */
+  function loadArray(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  /** Safely load a number; returns 0 if missing or NaN */
+  function loadNumber(key) {
+    const raw = localStorage.getItem(key);
+    const n   = parseFloat(raw);
+    return isNaN(n) ? 0 : n;
+  }
+
+  /** Save array to localStorage as JSON */
+  function saveArray(key, arr) {
+    localStorage.setItem(key, JSON.stringify(arr));
+  }
+
+  /** Save number to localStorage */
+  function saveNumber(key, n) {
+    localStorage.setItem(key, String(n));
+  }
+
+  /* ═══════════════════════════════════════════
+     INITIALISE UI on page load
+  ═══════════════════════════════════════════ */
+  (function init() {
+    renderList('movieList',    movies,    -1, 'movie');
+    renderList('questionList', questions, -1, 'question');
+    updateSavingsDisplay(false);
+    document.getElementById('distanceText').textContent = distance;
+    updateCountBadge('movieCount',    movies.length,    'movie');
+    updateCountBadge('questionCount', questions.length, 'question');
+  })();
+
+  /* ═══════════════════════════════════════════
+     MOVIES
+  ═══════════════════════════════════════════ */
+  function addMovie() {
+    const input = document.getElementById('movieInput');
+    const val   = input.value.trim();
+    if (!val) { shakeInput(input); return; }
+
+    movies.push(val);
+    saveArray(KEYS.movies, movies);        // ← persist to localStorage
+    input.value = '';
+    renderList('movieList', movies, movies.length - 1, 'movie');
+    updateCountBadge('movieCount', movies.length, 'movie');
+    showToast('🎬 "' + val + '" added!');
+  }
+
+  function spinMovie() {
+    if (!movies.length) {
+      document.getElementById('movieResult').textContent = 'Add some movies first! 🎬';
+      return;
+    }
+
+    const result    = document.getElementById('movieResult');
+    const box       = document.getElementById('movieResultBox');
+    const spinCount = 14;
+    let   count     = 0;
+
+    box.classList.add('spinning');
+    document.getElementById('movieSpinBtn').disabled = true;
+
+    const interval = setInterval(() => {
+      result.classList.add('flash');
+      setTimeout(() => {
+        result.textContent = movies[Math.floor(Math.random() * movies.length)];
+        result.classList.remove('flash');
+      }, 60);
+
+      count++;
+      if (count >= spinCount) {
+        clearInterval(interval);
+        box.classList.remove('spinning');
+        document.getElementById('movieSpinBtn').disabled = false;
+
+        const chosen = movies[Math.floor(Math.random() * movies.length)];
+        result.textContent = '🍿 ' + chosen;
+        result.classList.remove('pop');
+        void result.offsetWidth;
+        result.classList.add('pop');
+
+        // Highlight the chosen tag
+        highlightTag('movieList', movies, chosen);
+      }
+    }, 90);
+  }
+
+  /* ═══════════════════════════════════════════
+     QUESTIONS
+  ═══════════════════════════════════════════ */
+  function addQuestion() {
+    const input = document.getElementById('questionInput');
+    const val   = input.value.trim();
+    if (!val) { shakeInput(input); return; }
+
+    questions.push(val);
+    saveArray(KEYS.questions, questions);  // ← persist to localStorage
+    input.value = '';
+    renderList('questionList', questions, questions.length - 1, 'question');
+    updateCountBadge('questionCount', questions.length, 'question');
+    showToast('💬 Question added!');
+  }
+
+  function spinQuestion() {
+    if (!questions.length) {
+      document.getElementById('questionResult').textContent = 'Add some questions first! 💭';
+      return;
+    }
+
+    const result    = document.getElementById('questionResult');
+    const box       = document.getElementById('questionResultBox');
+    const spinCount = 12;
+    let   count     = 0;
+
+    box.classList.add('spinning');
+    document.getElementById('questionSpinBtn').disabled = true;
+
+    const interval = setInterval(() => {
+      result.classList.add('flash');
+      setTimeout(() => {
+        result.textContent = questions[Math.floor(Math.random() * questions.length)];
+        result.classList.remove('flash');
+      }, 60);
+
+      count++;
+      if (count >= spinCount) {
+        clearInterval(interval);
+        box.classList.remove('spinning');
+        document.getElementById('questionSpinBtn').disabled = false;
+
+        const chosen = questions[Math.floor(Math.random() * questions.length)];
+        result.textContent = '💬 ' + chosen;
+        result.classList.remove('pop');
+        void result.offsetWidth;
+        result.classList.add('pop');
+
+        highlightTag('questionList', questions, chosen);
+      }
+    }, 90);
+  }
+
+  /* ═══════════════════════════════════════════
+     SAVINGS
+  ═══════════════════════════════════════════ */
+  function addMoney() {
+    const input = document.getElementById('moneyInput');
+    const val   = parseFloat(input.value);
+    if (isNaN(val) || val <= 0) { shakeInput(input); return; }
+
+    savings += val;
+    saveNumber(KEYS.savings, savings);     // ← persist to localStorage
+    input.value = '';
+    updateSavingsDisplay(true);
+    showToast('💰 ₹' + val.toLocaleString('en-IN') + ' added!');
+  }
+
+  function updateSavingsDisplay(animate) {
+    const el = document.getElementById('totalDisplay');
+    el.innerHTML = '<span>₹</span>' + savings.toLocaleString('en-IN');
+    if (animate) {
+      el.classList.remove('pop');
+      void el.offsetWidth;
+      el.classList.add('pop');
+    }
+  }
+
+  /* ═══════════════════════════════════════════
+     SHARED: Render pill tags
+  ═══════════════════════════════════════════ */
+  function renderList(containerId, arr, highlightIdx, type) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+
+    arr.forEach((item, i) => {
+      const tag = document.createElement('div');
+      tag.className = 'list-tag' + (i === highlightIdx ? ' highlighted' : '');
+      tag.dataset.value = item;
+
+      const label = document.createTextNode(item + ' ');
+      const btn   = document.createElement('button');
+      btn.textContent = '×';
+      btn.setAttribute('aria-label', 'Remove ' + item);
+      btn.onclick = () => removeItem(type, i);
+
+      tag.appendChild(label);
+      tag.appendChild(btn);
+      container.appendChild(tag);
+    });
+  }
+
+  function removeItem(type, index) {
+    if (type === 'movie') {
+      movies.splice(index, 1);
+      saveArray(KEYS.movies, movies);
+      renderList('movieList', movies, -1, 'movie');
+      updateCountBadge('movieCount', movies.length, 'movie');
+      if (!movies.length) document.getElementById('movieResult').textContent = '';
+    } else {
+      questions.splice(index, 1);
+      saveArray(KEYS.questions, questions);
+      renderList('questionList', questions, -1, 'question');
+      updateCountBadge('questionCount', questions.length, 'question');
+      if (!questions.length) document.getElementById('questionResult').textContent = '';
+    }
+  }
+
+  /* Highlight the winning tag after a shuffle */
+  function highlightTag(containerId, arr, chosen) {
+    const container = document.getElementById(containerId);
+    const tags = container.querySelectorAll('.list-tag');
+    tags.forEach(tag => {
+      tag.classList.toggle('highlighted', tag.dataset.value === chosen);
+    });
+  }
+
+  /* ─── Count badge ─── */
+  function updateCountBadge(elId, count, type) {
+    const el    = document.getElementById(elId);
+    const label = type === 'movie' ? 'movie' : 'question';
+    el.textContent = count > 0 ? count + ' ' + label + (count !== 1 ? 's' : '') : '';
+  }
+
+  /* ═══════════════════════════════════════════
+     DISTANCE — click pill to edit
+  ═══════════════════════════════════════════ */
+  function editDistance() {
+    const current = document.getElementById('distanceText').textContent;
+    const newVal  = prompt('Update your distance:', current);
+    if (newVal !== null && newVal.trim()) {
+      distance = newVal.trim();
+      localStorage.setItem(KEYS.distance, distance);
+      document.getElementById('distanceText').textContent = distance;
+    }
+  }
+
+  /* ═══════════════════════════════════════════
+     RESET
+  ═══════════════════════════════════════════ */
+  function openModal()  { document.getElementById('resetModal').classList.add('open'); }
+  function closeModal() { document.getElementById('resetModal').classList.remove('open'); }
+
+  function confirmReset() {
+    // Clear localStorage
+    Object.values(KEYS).forEach(k => localStorage.removeItem(k));
+
+    // Reset state
+    movies    = [];
+    questions = [];
+    savings   = 0;
+    distance  = '7,600 miles apart ᯓ ✈︎';
+
+    // Reset UI
+    renderList('movieList',    [], -1, 'movie');
+    renderList('questionList', [], -1, 'question');
+    updateSavingsDisplay(false);
+    document.getElementById('movieResult').textContent    = '';
+    document.getElementById('questionResult').textContent = '';
+    document.getElementById('distanceText').textContent   = distance;
+    updateCountBadge('movieCount',    0, 'movie');
+    updateCountBadge('questionCount', 0, 'question');
+
+    closeModal();
+    showToast('✓ Everything cleared');
+  }
+
+  /* ═══════════════════════════════════════════
+     TOAST NOTIFICATION
+  ═══════════════════════════════════════════ */
+  let toastTimer = null;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+  }
+
+  /* ─── Shake input on bad submit ─── */
+  function shakeInput(input) {
+    input.style.borderColor = 'var(--danger)';
+    input.focus();
+    setTimeout(() => { input.style.borderColor = ''; }, 800);
+  }
+
+  /* ─── Enter key support ─── */
+  document.getElementById('movieInput').addEventListener('keydown',    e => e.key === 'Enter' && addMovie());
+  document.getElementById('questionInput').addEventListener('keydown', e => e.key === 'Enter' && addQuestion());
+  document.getElementById('moneyInput').addEventListener('keydown',    e => e.key === 'Enter' && addMoney());
+
+  /* ─── Close modal on overlay click ─── */
+  document.getElementById('resetModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyAigqBfuTlvCBpDCxzebbNH60asAwzXG9c",
+    authDomain: "ldr-39d20.firebaseapp.com",
+    projectId: "ldr-39d20",
+    storageBucket: "ldr-39d20.firebasestorage.app",
+    messagingSenderId: "832106604585",
+    appId: "1:832106604585:web:8fe3c6d57fe1fd75df5438"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+window.addMovie = addMovie;
+window.addQuestion = addQuestion;
+window.addMoney = addMoney;
+window.spinMovie = spinMovie;
+window.spinQuestion = spinQuestion;
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.confirmReset = confirmReset;
+window.editDistance = editDistance;
+</script>
+</script>
+</body>
+</html>
